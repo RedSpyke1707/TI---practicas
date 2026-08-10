@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Best Movies App UI - Horizontal</title>
+    <title>Best Movies App UI</title>
     
-    <!-- LENGUAJE CSS (Orientación Horizontal Apaisada) -->
+    <!-- LENGUAJE CSS -->
     <style>
         * {
             margin: 0;
@@ -26,7 +26,7 @@
             overflow: hidden;
         }
 
-        /* 1. cuadro-principal (Formato Horizontal Panorámico) */
+        /* 1. cuadro-principal */
         .cuadro-principal {
             width: 95vw;
             max-width: 1100px;
@@ -64,79 +64,154 @@
             letter-spacing: 5px;
         }
 
-        /* 3. Menu-de-inicio (Marco horizontal de la app) */
+        /* 3. Menu-de-inicio */
         .Menu-de-inicio {
             flex: 1;
             background-color: #070314;
             border: 1px solid #28154e;
             border-radius: 18px;
             display: grid;
-            grid-template-columns: 55px 1.4fr 1.1fr; /* Columna de íconos | Hero | Destacadas */
+            grid-template-columns: 65px 1fr;
             gap: 15px;
             padding: 14px;
             box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
             overflow: hidden;
         }
 
-        /* Barra Lateral de Botones (Izquierda) */
+        /* BARRA LATERAL */
         .sidebar-iconos {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 18px;
             align-items: center;
             justify-content: center;
-            padding-right: 8px;
-            border-right: 1px solid #1a0b36;
+            padding-right: 10px;
+            border-right: 2px solid #1a0b36;
         }
 
         .btn-side {
-            background: transparent;
-            border: none;
-            color: #6a539b;
+            position: relative;
+            width: 44px;
+            height: 44px;
+            background: #12082b;
+            border: 1px solid #381e6e;
+            color: #8b60ed;
             font-size: 1.2rem;
+            border-radius: 12px;
             cursor: pointer;
-            padding: 8px;
-            border-radius: 10px;
-            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
         }
 
-        .btn-side:hover, .btn-side.active {
-            color: #a855f7;
-            background-color: #1a0c3b;
-            box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+        /* Imagen de cara humana para el perfil */
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
         }
+
+        /* Efectos Neón */
+        #boton-de-perfil:hover, #boton-de-perfil.active {
+            border-color: #00d2ff;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        #boton-de-busqueda:hover, #boton-de-busqueda.active {
+            background: #a855f7;
+            color: #ffffff;
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+            transform: translateY(-2px);
+        }
+
+        #boton-de-marcadores:hover, #boton-de-marcadores.active {
+            background: #ff2a85;
+            color: #ffffff;
+            border-color: #ff2a85;
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.6);
+            transform: translateY(-2px);
+        }
+
+        #boton-opciones:hover, #boton-opciones.active {
+            background: #00f5d4;
+            color: #05020c;
+            border-color: #00f5d4;
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-side::after {
+            content: attr(title);
+            position: absolute;
+            left: 55px;
+            background-color: #1a0b36;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            border: 1px solid #4c2696;
+            z-index: 10;
+        }
+
+        .btn-side:hover::after { opacity: 1; }
 
         /* Dropdown Perfil */
-        .profile-wrapper {
-            position: relative;
-        }
-
+        .profile-wrapper { position: relative; }
         .profile-dropdown {
             position: absolute;
             top: 0;
-            left: 50px;
-            width: 170px;
+            left: 55px;
+            width: 150px;
             background-color: #150933;
             border: 1px solid #5227a3;
             border-radius: 10px;
-            padding: 10px;
+            padding: 8px;
             display: none;
             flex-direction: column;
             gap: 8px;
             z-index: 100;
         }
+        .profile-dropdown.show { display: flex; }
+        .profile-dropdown a { color: #fff; text-decoration: none; font-size: 0.8rem; }
+        .profile-dropdown a:hover { color: #00d2ff; }
 
-        .profile-dropdown.show {
-            display: flex;
+        /* CONTENEDOR DE VISTAS */
+        .area-contenido {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow-y: auto;
         }
 
-        .profile-dropdown a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.8rem;
+        .seccion-vista {
+            display: none;
+            height: 100%;
+            flex-direction: column;
         }
 
-        /* 4. Area-de-promociones (Hero Panorámico) */
+        .seccion-vista.active { display: flex; }
+
+        #vista-inicio {
+            display: none;
+            grid-template-columns: 1.4fr 1.1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        #vista-inicio.active { display: grid; }
+
+        /* 4. Area-de-promociones (Clicable) */
         .Area-de-promociones {
             background: linear-gradient(to top, rgba(5, 2, 12, 0.9), rgba(5, 2, 12, 0.2)), url('https://picsum.photos/600/350?random=10');
             background-size: cover;
@@ -147,13 +222,26 @@
             flex-direction: column;
             justify-content: space-between;
             border: 1px solid #231245;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
-        .hero-header {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #e0d7ff;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        .Area-de-promociones:hover {
+            transform: scale(1.01);
+            border-color: #8b3dff;
+        }
+
+        .badge-promo {
+            background-color: #8b3dff;
+            font-size: 0.6rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .promo-info h2 {
+            font-size: 1.2rem;
+            margin-top: 6px;
         }
 
         /* 5. barra-progreso-promociones */
@@ -168,7 +256,6 @@
             height: 8px;
             border-radius: 50%;
             background-color: #432e70;
-            cursor: pointer;
         }
 
         .dot-progreso.active {
@@ -197,7 +284,6 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
             flex: 1;
-            margin-bottom: 8px;
         }
 
         .card-item {
@@ -208,12 +294,11 @@
             align-items: flex-end;
             padding: 6px;
             border: 1px solid #381e6e;
+            cursor: pointer;
             transition: transform 0.2s;
         }
 
-        .card-item:hover {
-            transform: translateY(-3px);
-        }
+        .card-item:hover { transform: translateY(-3px); }
 
         .card-tag {
             font-size: 0.55rem;
@@ -222,7 +307,6 @@
             padding: 2px 5px;
             border-radius: 4px;
             color: #fff;
-            backdrop-filter: blur(2px);
         }
 
         /* 7. barra-progreso-de-las-destacadas */
@@ -231,7 +315,7 @@
             height: 4px;
             background-color: #190a36;
             border-radius: 2px;
-            margin-bottom: 8px;
+            margin: 8px 0;
             overflow: hidden;
         }
 
@@ -242,17 +326,14 @@
         }
 
         /* 8. ver-todo */
-        .ver-todo-container {
-            display: flex;
-            justify-content: flex-end;
-        }
+        .ver-todo-container { display: flex; justify-content: flex-end; }
 
         .btn-ver-todo {
             background-color: #170a36;
             border: 1px solid #4c2696;
             color: #d8b4fe;
-            padding: 4px 14px;
-            font-size: 0.65rem;
+            padding: 6px 14px;
+            font-size: 0.7rem;
             font-weight: bold;
             border-radius: 12px;
             cursor: pointer;
@@ -264,11 +345,55 @@
             color: #fff;
             box-shadow: 0 0 10px rgba(140, 60, 255, 0.4);
         }
+
+        /* VISTA DE PELÍCULA EN DETALLE */
+        .movie-detail-card {
+            background: linear-gradient(180deg, rgba(20, 10, 45, 0.8), #0b051f), url('https://picsum.photos/600/350?random=10');
+            background-size: cover;
+            background-position: center;
+            border-radius: 14px;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 10px;
+            border: 1px solid #4a2896;
+        }
+
+        .btn-play {
+            background: #00d2ff;
+            color: #05020c;
+            border: none;
+            padding: 8px 16px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
+            width: fit-content;
+        }
+
+        .card-info {
+            background: #13082e;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #381e6e;
+            margin-top: 10px;
+        }
+
+        .search-box { display: flex; gap: 10px; margin-top: 10px; }
+        .search-box input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #381e6e;
+            background-color: #0b051f;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
 
-    <!-- LENGUAJE HTML (Estructura de la Imagen) -->
     <!-- 1. cuadro-principal -->
     <div class="cuadro-principal">
         
@@ -278,79 +403,166 @@
             <div class="logo-subtitle">/APP"</div>
         </div>
 
-        <!-- 3. Menu-de-inicio (Marco de la aplicación) -->
+        <!-- 3. Menu-de-inicio -->
         <div class="Menu-de-inicio">
             
-            <!-- Barra lateral de botones -->
+            <!-- Barra lateral con icono de perfil mejorado -->
             <div class="sidebar-iconos">
                 
-                <!-- boton-de-perfil -->
+                <!-- boton-de-perfil (Cara Humana) -->
                 <div class="profile-wrapper">
-                    <button class="btn-side" id="boton-de-perfil" title="Perfil" onclick="togglePerfil(event)">👤</button>
+                    <button class="btn-side" id="boton-de-perfil" title="Perfil" onclick="togglePerfil(event)">
+                        <img src="https://i.pravatar.cc/100?img=33" alt="Perfil" class="avatar-img">
+                    </button>
                     <div class="profile-dropdown" id="profileDropdown">
-                        <a href="#">👤 Ver Perfil</a>
-                        <a href="#">⚙️ Configuración</a>
+                        <a href="#" onclick="mostrarSeccion('vista-perfil', document.getElementById('boton-de-perfil'))">👤 Ver Perfil</a>
+                        <a href="#" onclick="mostrarSeccion('vista-opciones', document.getElementById('boton-de-perfil'))">⚙️ Configuración</a>
                     </div>
                 </div>
 
                 <!-- boton-de-busqueda -->
-                <button class="btn-side" id="boton-de-busqueda" title="Búsqueda" onclick="ejecutarBusqueda()">🔍</button>
+                <button class="btn-side" id="boton-de-busqueda" title="Búsqueda" onclick="mostrarSeccion('vista-busqueda', this)">🔍</button>
 
                 <!-- boton-de-marcadores -->
-                <button class="btn-side" id="boton-de-marcadores" title="Marcadores" onclick="alert('Abriendo Marcadores / Favoritos')">🔖</button>
+                <button class="btn-side" id="boton-de-marcadores" title="Marcadores" onclick="mostrarSeccion('vista-marcadores', this)">🔖</button>
 
                 <!-- boton-opciones -->
-                <button class="btn-side" id="boton-opciones" title="Opciones" onclick="alert('Abriendo Opciones')">☰</button>
+                <button class="btn-side" id="boton-opciones" title="Opciones" onclick="mostrarSeccion('vista-opciones', this)">☰</button>
             </div>
 
-            <!-- 4. Area-de-promociones (Hero Panorámico) -->
-            <div class="Area-de-promociones">
-                <div class="hero-header">Hero</div>
-                
-                <!-- 5. barra-progreso-promociones -->
-                <div class="barra-progreso-promociones">
-                    <div class="dot-progreso active"></div>
-                    <div class="dot-progreso"></div>
-                    <div class="dot-progreso"></div>
-                    <div class="dot-progreso"></div>
+            <!-- CONTENEDOR DINÁMICO -->
+            <div class="area-contenido">
+
+                <!-- VISTA INICIAL -->
+                <div id="vista-inicio" class="seccion-vista active">
+                    
+                    <!-- 4. Area-de-promociones (Abre la vista de la película al pulsar) -->
+                    <div class="Area-de-promociones" onclick="mostrarSeccion('vista-detalle-pelicula')">
+                        <div class="promo-info">
+                            <span class="badge-promo">PROMO ESPECIAL</span>
+                            <h2>Estrenos 2x1 esta semana</h2>
+                            <p style="font-size: 0.75rem; color: #a259ff; margin-top: 4px;">▶ Clic para ver detalles</p>
+                        </div>
+                        
+                        <!-- 5. barra-progreso-promociones -->
+                        <div class="barra-progreso-promociones">
+                            <div class="dot-progreso active"></div>
+                            <div class="dot-progreso"></div>
+                            <div class="dot-progreso"></div>
+                            <div class="dot-progreso"></div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Area-de-destacadas -->
+                    <div class="Area-de-destacadas">
+                        <div class="destacadas-header">
+                            <h3>DESTACADAS</h3>
+                        </div>
+
+                        <div class="cards-grid">
+                            <div class="card-item" onclick="mostrarSeccion('vista-detalle-pelicula')" style="background-image: url('https://picsum.photos/120/180?random=20');">
+                                <span class="card-tag">ADVENTURE</span>
+                            </div>
+                            <div class="card-item" onclick="mostrarSeccion('vista-detalle-pelicula')" style="background-image: url('https://picsum.photos/120/180?random=21');">
+                                <span class="card-tag">ACTION</span>
+                            </div>
+                            <div class="card-item" onclick="mostrarSeccion('vista-detalle-pelicula')" style="background-image: url('https://picsum.photos/120/180?random=22');">
+                                <span class="card-tag">DRAMA</span>
+                            </div>
+                        </div>
+
+                        <!-- 7. barra-progreso-de-las-destacadas -->
+                        <div class="barra-progreso-de-las-destacadas">
+                            <div class="fill-destacadas"></div>
+                        </div>
+
+                        <!-- 8. ver-todo -->
+                        <div class="ver-todo-container">
+                            <button class="btn-ver-todo" id="ver-todo" onclick="mostrarSeccion('vista-catalogo')">VER TODO</button>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- VISTA DE DETALLE DE PELÍCULA (Promoción) -->
+                <div id="vista-detalle-pelicula" class="seccion-vista">
+                    <div class="movie-detail-card">
+                        <span class="badge-promo" style="width: fit-content;">EN PROMOCIÓN</span>
+                        <h1 style="font-size: 1.5rem;">Galactic Odyssey 2026</h1>
+                        <p style="font-size: 0.8rem; color: #d8b4fe; max-width: 80%;">
+                            Una aventura espacial épica donde los límites del universo se expanden. Disponible en calidad 4K HDR.
+                        </p>
+                        <p style="font-size: 0.75rem; color: #00d2ff;">⭐ 4.9/5 | 2h 15min | Sci-Fi / Acción</p>
+                        <div style="display: flex; gap: 10px; margin-top: 5px;">
+                            <button class="btn-play" onclick="alert('Iniciando reproducción...')">▶ Reproducir Ahora</button>
+                            <button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">⬅️ Volver</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTAS ADICIONALES -->
+                <div id="vista-perfil" class="seccion-vista">
+                    <h2>Perfil de Usuario</h2>
+                    <div class="card-info">
+                        <p><strong>Usuario VIP:</strong> Cinefilo_2026</p>
+                        <p><strong>Plan:</strong> Suscripción Premium</p>
+                    </div>
+                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
+                </div>
+
+                <div id="vista-busqueda" class="seccion-vista">
+                    <h2>Búsqueda de Contenido</h2>
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar películas..." id="input-busqueda">
+                        <button class="btn-ver-todo" onclick="realizarBusqueda()">Buscar</button>
+                    </div>
+                    <div id="resultados-busqueda" style="margin-top: 15px; color: #a259ff;"></div>
+                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
+                </div>
+
+                <div id="vista-marcadores" class="seccion-vista">
+                    <h2>Tus Marcadores y Favoritos</h2>
+                    <div class="cards-grid" style="margin-top: 15px;">
+                        <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=30');"><span class="card-tag">GUARDADO</span></div>
+                    </div>
+                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
+                </div>
+
+                <div id="vista-opciones" class="seccion-vista">
+                    <h2>Ajustes</h2>
+                    <div class="card-info"><label><input type="checkbox" checked> Reproducción Automática</label></div>
+                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
+                </div>
+
+                <div id="vista-catalogo" class="seccion-vista">
+                    <h2>Catálogo Completo</h2>
+                    <div class="cards-grid" style="margin-top: 15px; grid-template-columns: repeat(4, 1fr);">
+                        <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=40');"><span class="card-tag">CINE</span></div>
+                    </div>
+                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">⬅️ Volver</button>
+                </div>
+
             </div>
-
-            <!-- 6. Area-de-destacadas -->
-            <div class="Area-de-destacadas">
-                <div class="destacadas-header">
-                    <h3>DESTACADAS</h3>
-                </div>
-
-                <!-- Grilla de Tarjetas Destacadas -->
-                <div class="cards-grid">
-                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=20');">
-                        <span class="card-tag">ADVENTURE</span>
-                    </div>
-                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=21');">
-                        <span class="card-tag">ACTION</span>
-                    </div>
-                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=22');">
-                        <span class="card-tag">DRAMA</span>
-                    </div>
-                </div>
-
-                <!-- 7. barra-progreso-de-las-destacadas -->
-                <div class="barra-progreso-de-las-destacadas">
-                    <div class="fill-destacadas"></div>
-                </div>
-
-                <!-- 8. ver-todo -->
-                <div class="ver-todo-container">
-                    <button class="btn-ver-todo" id="ver-todo" onclick="alert('Cargando catálogo completo...')">VER TODO</button>
-                </div>
-            </div>
-
         </div>
     </div>
 
-    <!-- LENGUAJE JAVASCRIPT (Interacciones) -->
+    <!-- LENGUAJE JAVASCRIPT -->
     <script>
+        function mostrarSeccion(idSeccion, btnActual) {
+            var secciones = document.querySelectorAll('.seccion-vista');
+            secciones.forEach(function(sec) { sec.classList.remove('active'); });
+
+            var botones = document.querySelectorAll('.btn-side');
+            botones.forEach(function(btn) { btn.classList.remove('active'); });
+
+            var seccionObjetivo = document.getElementById(idSeccion);
+            if (seccionObjetivo) { seccionObjetivo.classList.add('active'); }
+
+            if (btnActual) { btnActual.classList.add('active'); }
+
+            var dropdown = document.getElementById('profileDropdown');
+            if (dropdown) { dropdown.classList.remove('show'); }
+        }
+
         function togglePerfil(e) {
             e.stopPropagation();
             var dropdown = document.getElementById('profileDropdown');
@@ -359,15 +571,16 @@
 
         document.addEventListener('click', function() {
             var dropdown = document.getElementById('profileDropdown');
-            if (dropdown) {
-                dropdown.classList.remove('show');
-            }
+            if (dropdown) { dropdown.classList.remove('show'); }
         });
 
-        function ejecutarBusqueda() {
-            var termino = prompt("¿Qué película deseas buscar?");
-            if (termino) {
-                alert("Buscando resultados para: " + termino);
+        function realizarBusqueda() {
+            var input = document.getElementById('input-busqueda').value;
+            var contenedorResultados = document.getElementById('resultados-busqueda');
+            if (input.trim() !== '') {
+                contenedorResultados.innerHTML = 'Resultados cargados para: <strong>' + input + '</strong>';
+            } else {
+                contenedorResultados.innerHTML = 'Por favor escribe algo para buscar.';
             }
         }
     </script>
