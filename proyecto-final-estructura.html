@@ -1,0 +1,142 @@
+<div class="cuadro-principal">
+    
+    <!-- Logo -->
+    <div class="logo-container">
+        <div class="logo-title">BEST MOVIES</div>
+        <div class="logo-subtitle">/APP"</div>
+    </div>
+
+    <!-- Menu-de-inicio (Marco principal) -->
+    <div class="Menu-de-inicio">
+        
+        <!-- Barra lateral con botones -->
+        <div class="sidebar-iconos">
+            
+            <!-- boton-de-perfil -->
+            <div class="profile-wrapper">
+                <button class="btn-side" id="boton-de-perfil" title="Perfil" onclick="togglePerfil(event)">👤</button>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="#" onclick="mostrarSeccion('vista-perfil')">👤 Ver Perfil</a>
+                    <a href="#" onclick="mostrarSeccion('vista-config')">⚙️ Configuración</a>
+                </div>
+            </div>
+
+            <!-- boton-de-busqueda -->
+            <button class="btn-side" id="boton-de-busqueda" title="Búsqueda" onclick="mostrarSeccion('vista-busqueda')">🔍</button>
+
+            <!-- boton-de-marcadores -->
+            <button class="btn-side" id="boton-de-marcadores" title="Marcadores" onclick="mostrarSeccion('vista-marcadores')">🔖</button>
+
+            <!-- boton-opciones -->
+            <button class="btn-side" id="boton-opciones" title="Opciones" onclick="mostrarSeccion('vista-opciones')">☰</button>
+        </div>
+
+        <!-- ÁREA DE CONTENIDO DINÁMICO (Cambia según el botón pulsado) -->
+        <div class="area-contenido">
+
+            <!-- VISTA INICIAL (Area-de-promociones + Area-de-destacadas) -->
+            <div id="vista-inicio" class="seccion-vista active">
+                <div class="Area-de-promociones">
+                    <div class="promo-info">
+                        <span class="badge-promo">PROMO ESPECIAL</span>
+                        <h2>Estrenos 2x1 esta semana</h2>
+                    </div>
+                    
+                    <!-- barra-progreso-promociones -->
+                    <div class="barra-progreso-promociones">
+                        <div class="dot-progreso active"></div>
+                        <div class="dot-progreso"></div>
+                        <div class="dot-progreso"></div>
+                        <div class="dot-progreso"></div>
+                    </div>
+                </div>
+
+                <!-- Area-de-destacadas -->
+                <div class="Area-de-destacadas">
+                    <div class="destacadas-header">
+                        <h3>DESTACADAS</h3>
+                    </div>
+
+                    <div class="cards-grid">
+                        <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=20');">
+                            <span class="card-tag">ADVENTURE</span>
+                        </div>
+                        <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=21');">
+                            <span class="card-tag">ACTION</span>
+                        </div>
+                        <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=22');">
+                            <span class="card-tag">DRAMA</span>
+                        </div>
+                    </div>
+
+                    <!-- barra-progreso-de-las-destacadas -->
+                    <div class="barra-progreso-de-las-destacadas">
+                        <div class="fill-destacadas"></div>
+                    </div>
+
+                    <!-- ver-todo -->
+                    <div class="ver-todo-container">
+                        <button class="btn-ver-todo" id="ver-todo" onclick="mostrarSeccion('vista-catalogo')">VER TODO</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 1: Perfil de Usuario -->
+            <div id="vista-perfil" class="seccion-vista">
+                <h2>Perfil de Usuario</h2>
+                <div class="card-info">
+                    <p><strong>Usuario VIP:</strong> Cinefilo_2026</p>
+                    <p><strong>Plan:</strong> Suscripción Premium</p>
+                    <p><strong>Películas vistas:</strong> 42</p>
+                </div>
+            </div>
+
+            <!-- VISTA 2: Búsqueda -->
+            <div id="vista-busqueda" class="seccion-vista">
+                <h2>Búsqueda de Contenido</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar películas, actores, géneros..." id="input-busqueda">
+                    <button class="btn-ver-todo" onclick="realizarBusqueda()">Buscar</button>
+                </div>
+                <div id="resultados-busqueda" style="margin-top: 15px; color: #a259ff;"></div>
+            </div>
+
+            <!-- VISTA 3: Marcadores / Favoritos -->
+            <div id="vista-marcadores" class="seccion-vista">
+                <h2>Tus Marcadores y Favoritos</h2>
+                <div class="cards-grid" style="margin-top: 15px;">
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=30');">
+                        <span class="card-tag">GUARDADO</span>
+                    </div>
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=31');">
+                        <span class="card-tag">GUARDADO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 4: Opciones / Ajustes -->
+            <div id="vista-opciones" class="seccion-vista">
+                <h2>Ajustes de la Aplicación</h2>
+                <div class="card-info">
+                    <label><input type="checkbox" checked> Reproducción Automática</label><br><br>
+                    <label><input type="checkbox" checked> Notificaciones de Estrenos</label><br><br>
+                    <button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
+                </div>
+            </div>
+
+            <!-- VISTA 5: Catálogo Completo (Ver Todo) -->
+            <div id="vista-catalogo" class="seccion-vista">
+                <h2>Catálogo Completo</h2>
+                <div class="cards-grid" style="margin-top: 15px; grid-template-columns: repeat(4, 1fr);">
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=40');"><span class="card-tag">CINE</span></div>
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=41');"><span class="card-tag">SERIES</span></div>
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=42');"><span class="card-tag">DOCU</span></div>
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=43');"><span class="card-tag">ANIME</span></div>
+                </div>
+                <br>
+                <button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">⬅️ Volver</button>
+            </div>
+
+        </div>
+    </div>
+</div>
