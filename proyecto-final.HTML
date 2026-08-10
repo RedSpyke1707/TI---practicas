@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Movies App UI - Horizontal</title>
+    
+    <!-- LENGUAJE CSS (Orientación Horizontal Apaisada) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #05020c;
+            color: #ffffff;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        /* 1. cuadro-principal (Formato Horizontal Panorámico) */
+        .cuadro-principal {
+            width: 95vw;
+            max-width: 1100px;
+            height: 85vh;
+            max-height: 550px;
+            background: linear-gradient(135deg, #0b0620 0%, #150a33 100%);
+            border: 2px solid #321a68;
+            border-radius: 24px;
+            padding: 16px 24px;
+            box-shadow: 0 0 40px rgba(120, 50, 255, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* 2. Logo */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2px;
+        }
+
+        .logo-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+            line-height: 1;
+        }
+
+        .logo-subtitle {
+            font-size: 1rem;
+            color: #8b3dff;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        /* 3. Menu-de-inicio (Marco horizontal de la app) */
+        .Menu-de-inicio {
+            flex: 1;
+            background-color: #070314;
+            border: 1px solid #28154e;
+            border-radius: 18px;
+            display: grid;
+            grid-template-columns: 55px 1.4fr 1.1fr; /* Columna de íconos | Hero | Destacadas */
+            gap: 15px;
+            padding: 14px;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        /* Barra Lateral de Botones (Izquierda) */
+        .sidebar-iconos {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            padding-right: 8px;
+            border-right: 1px solid #1a0b36;
+        }
+
+        .btn-side {
+            background: transparent;
+            border: none;
+            color: #6a539b;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-side:hover, .btn-side.active {
+            color: #a855f7;
+            background-color: #1a0c3b;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+        }
+
+        /* Dropdown Perfil */
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 0;
+            left: 50px;
+            width: 170px;
+            background-color: #150933;
+            border: 1px solid #5227a3;
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .profile-dropdown.show {
+            display: flex;
+        }
+
+        .profile-dropdown a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        /* 4. Area-de-promociones (Hero Panorámico) */
+        .Area-de-promociones {
+            background: linear-gradient(to top, rgba(5, 2, 12, 0.9), rgba(5, 2, 12, 0.2)), url('https://picsum.photos/600/350?random=10');
+            background-size: cover;
+            background-position: center;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #231245;
+        }
+
+        .hero-header {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e0d7ff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* 5. barra-progreso-promociones */
+        .barra-progreso-promociones {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .dot-progreso {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #432e70;
+            cursor: pointer;
+        }
+
+        .dot-progreso.active {
+            width: 22px;
+            border-radius: 10px;
+            background-color: #00d2ff;
+            box-shadow: 0 0 8px #00d2ff;
+        }
+
+        /* 6. Area-de-destacadas */
+        .Area-de-destacadas {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .destacadas-header h3 {
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            color: #c4b5fd;
+            margin-bottom: 8px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            flex: 1;
+            margin-bottom: 8px;
+        }
+
+        .card-item {
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 6px;
+            border: 1px solid #381e6e;
+            transition: transform 0.2s;
+        }
+
+        .card-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-tag {
+            font-size: 0.55rem;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #fff;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 7. barra-progreso-de-las-destacadas */
+        .barra-progreso-de-las-destacadas {
+            width: 100%;
+            height: 4px;
+            background-color: #190a36;
+            border-radius: 2px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .fill-destacadas {
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, #8b3dff, #00d2ff);
+        }
+
+        /* 8. ver-todo */
+        .ver-todo-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-ver-todo {
+            background-color: #170a36;
+            border: 1px solid #4c2696;
+            color: #d8b4fe;
+            padding: 4px 14px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-ver-todo:hover {
+            background-color: #4c2696;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(140, 60, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LENGUAJE HTML (Estructura de la Imagen) -->
+    <!-- 1. cuadro-principal -->
+    <div class="cuadro-principal">
+        
+        <!-- 2. Logo -->
+        <div class="logo-container">
+            <div class="logo-title">BEST MOVIES</div>
+            <div class="logo-subtitle">/APP"</div>
+        </div>
+
+        <!-- 3. Menu-de-inicio (Marco de la aplicación) -->
+        <div class="Menu-de-inicio">
+            
+            <!-- Barra lateral de botones -->
+            <div class="sidebar-iconos">
+                
+                <!-- boton-de-perfil -->
+                <div class="profile-wrapper">
+                    <button class="btn-side" id="boton-de-perfil" title="Perfil" onclick="togglePerfil(event)">👤</button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#">👤 Ver Perfil</a>
+                        <a href="#">⚙️ Configuración</a>
+                    </div>
+                </div>
+
+                <!-- boton-de-busqueda -->
+                <button class="btn-side" id="boton-de-busqueda" title="Búsqueda" onclick="ejecutarBusqueda()">🔍</button>
+
+                <!-- boton-de-marcadores -->
+                <button class="btn-side" id="boton-de-marcadores" title="Marcadores" onclick="alert('Abriendo Marcadores / Favoritos')">🔖</button>
+
+                <!-- boton-opciones -->
+                <button class="btn-side" id="boton-opciones" title="Opciones" onclick="alert('Abriendo Opciones')">☰</button>
+            </div>
+
+            <!-- 4. Area-de-promociones (Hero Panorámico) -->
+            <div class="Area-de-promociones">
+                <div class="hero-header">Hero</div>
+                
+                <!-- 5. barra-progreso-promociones -->
+                <div class="barra-progreso-promociones">
+                    <div class="dot-progreso active"></div>
+                    <div class="dot-progreso"></div>
+                    <div class="dot-progreso"></div>
+                    <div class="dot-progreso"></div>
+                </div>
+            </div>
+
+            <!-- 6. Area-de-destacadas -->
+            <div class="Area-de-destacadas">
+                <div class="destacadas-header">
+                    <h3>DESTACADAS</h3>
+                </div>
+
+                <!-- Grilla de Tarjetas Destacadas -->
+                <div class="cards-grid">
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=20');">
+                        <span class="card-tag">ADVENTURE</span>
+                    </div>
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=21');">
+                        <span class="card-tag">ACTION</span>
+                    </div>
+                    <div class="card-item" style="background-image: url('https://picsum.photos/120/180?random=22');">
+                        <span class="card-tag">DRAMA</span>
+                    </div>
+                </div>
+
+                <!-- 7. barra-progreso-de-las-destacadas -->
+                <div class="barra-progreso-de-las-destacadas">
+                    <div class="fill-destacadas"></div>
+                </div>
+
+                <!-- 8. ver-todo -->
+                <div class="ver-todo-container">
+                    <button class="btn-ver-todo" id="ver-todo" onclick="alert('Cargando catálogo completo...')">VER TODO</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LENGUAJE JAVASCRIPT (Interacciones) -->
+    <script>
+        function togglePerfil(e) {
+            e.stopPropagation();
+            var dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function() {
+            var dropdown = document.getElementById('profileDropdown');
+            if (dropdown) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        function ejecutarBusqueda() {
+            var termino = prompt("¿Qué película deseas buscar?");
+            if (termino) {
+                alert("Buscando resultados para: " + termino);
+            }
+        }
+    </script>
+</body>
+</html>
