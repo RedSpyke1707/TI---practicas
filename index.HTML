@@ -180,13 +180,22 @@
     }
 
     // INICIALIZACIÓN
-    document.addEventListener('DOMContentLoaded', () => {
+    // INICIALIZACIÓN CORREGIDA PARA VERCEL
+    function inicializarApp() {
         renderizarPeliculas(peliculas);
         setInterval(rotarPromociones, 4000);
-    });
+        // Fuerza a que la vista de inicio esté activa desde el primer milisegundo
+        mostrarSeccion('vista-inicio', null);
+    }
+
+    // Ejecución inmediata y fallback por si el DOM ya cargó
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', inicializarApp);
+    } else {
+        inicializarApp();
+    }
 
     document.addEventListener('click', () => {
         const dropdown = document.getElementById('profileDropdown');
         if (dropdown) dropdown.classList.remove('show');
     });
-</script>
