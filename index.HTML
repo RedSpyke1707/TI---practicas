@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Best Movies App UI</title>
     
-    <!-- LENGUAJE CSS -->
     <style>
         * {
             margin: 0;
@@ -16,7 +15,6 @@
 
         body {
             background-color: #05020c;
-            /* Fondo temático con gradientes radiales y patrón neón estilo cine */
             background-image: 
                 radial-gradient(circle at 20% 20%, rgba(139, 61, 255, 0.15) 0%, transparent 40%),
                 radial-gradient(circle at 80% 80%, rgba(0, 210, 255, 0.12) 0%, transparent 40%),
@@ -31,13 +29,11 @@
             overflow: hidden;
         }
 
-        /* 1. cuadro-principal */
         .cuadro-principal {
             width: 95vw;
             max-width: 1100px;
             height: 85vh;
             max-height: 550px;
-            /* Fondo de la app con textura visual de cine futurista */
             background: 
                 linear-gradient(135deg, rgba(15, 8, 41, 0.95) 0%, rgba(26, 12, 61, 0.95) 100%),
                 radial-gradient(circle at 50% 0%, rgba(139, 61, 255, 0.25), transparent 70%);
@@ -51,12 +47,7 @@
             position: relative;
         }
 
-        /* 2. Logo */
-        .logo-container {
-            text-align: center;
-            margin-bottom: 2px;
-        }
-
+        .logo-container { text-align: center; margin-bottom: 2px; }
         .logo-title {
             font-size: 1.6rem;
             font-weight: 900;
@@ -65,15 +56,8 @@
             text-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 20px rgba(139, 61, 255, 0.8);
             line-height: 1;
         }
+        .logo-subtitle { font-size: 1rem; color: #8b3dff; font-weight: bold; letter-spacing: 5px; }
 
-        .logo-subtitle {
-            font-size: 1rem;
-            color: #8b3dff;
-            font-weight: bold;
-            letter-spacing: 5px;
-        }
-
-        /* 3. Menu-de-inicio */
         .Menu-de-inicio {
             flex: 1;
             background-color: rgba(7, 3, 20, 0.85);
@@ -88,7 +72,6 @@
             backdrop-filter: blur(10px);
         }
 
-        /* BARRA LATERAL */
         .sidebar-iconos {
             display: flex;
             flex-direction: column;
@@ -117,377 +100,161 @@
             overflow: hidden;
         }
 
-        .avatar-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 10px;
-        }
+        .avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
 
-        /* Efectos Neón */
-        #boton-de-perfil:hover, #boton-de-perfil.active {
-            border-color: #00d2ff;
-            box-shadow: 0 0 15px rgba(0, 210, 255, 0.8);
-            transform: translateY(-2px);
-        }
+        #boton-de-perfil:hover, #boton-de-perfil.active { border-color: #00d2ff; box-shadow: 0 0 15px rgba(0, 210, 255, 0.8); transform: translateY(-2px); }
+        #boton-de-busqueda:hover, #boton-de-busqueda.active { background: #a855f7; color: #fff; border-color: #a855f7; box-shadow: 0 0 15px rgba(168, 85, 247, 0.6); transform: translateY(-2px); }
+        #boton-de-marcadores:hover, #boton-de-marcadores.active { background: #ff2a85; color: #fff; border-color: #ff2a85; box-shadow: 0 0 15px rgba(255, 42, 133, 0.6); transform: translateY(-2px); }
+        #boton-opciones:hover, #boton-opciones.active { background: #00f5d4; color: #05020c; border-color: #00f5d4; box-shadow: 0 0 15px rgba(0, 245, 212, 0.6); transform: translateY(-2px); }
 
-        #boton-de-busqueda:hover, #boton-de-busqueda.active {
-            background: #a855f7;
-            color: #ffffff;
-            border-color: #a855f7;
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
-            transform: translateY(-2px);
-        }
-
-        #boton-de-marcadores:hover, #boton-de-marcadores.active {
-            background: #ff2a85;
-            color: #ffffff;
-            border-color: #ff2a85;
-            box-shadow: 0 0 15px rgba(255, 42, 133, 0.6);
-            transform: translateY(-2px);
-        }
-
-        #boton-opciones:hover, #boton-opciones.active {
-            background: #00f5d4;
-            color: #05020c;
-            border-color: #00f5d4;
-            box-shadow: 0 0 15px rgba(0, 245, 212, 0.6);
-            transform: translateY(-2px);
-        }
-
-        .btn-side::after {
-            content: attr(title);
-            position: absolute;
-            left: 55px;
-            background-color: #1a0b36;
-            color: #fff;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: bold;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-            border: 1px solid #4c2696;
-            z-index: 10;
-        }
-
-        .btn-side:hover::after { opacity: 1; }
-
-        /* Dropdown Perfil */
         .profile-wrapper { position: relative; }
         .profile-dropdown {
             position: absolute;
-            top: 0;
-            left: 55px;
-            width: 150px;
-            background-color: #150933;
-            border: 1px solid #5227a3;
-            border-radius: 10px;
-            padding: 8px;
-            display: none;
-            flex-direction: column;
-            gap: 8px;
-            z-index: 100;
+            top: 0; left: 55px; width: 150px;
+            background-color: #150933; border: 1px solid #5227a3;
+            border-radius: 10px; padding: 8px; display: none;
+            flex-direction: column; gap: 8px; z-index: 100;
         }
         .profile-dropdown.show { display: flex; }
         .profile-dropdown a { color: #fff; text-decoration: none; font-size: 0.8rem; }
         .profile-dropdown a:hover { color: #00d2ff; }
 
-        /* CONTENEDOR DE VISTAS */
-        .area-contenido {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            overflow-y: auto;
-        }
-
-        .seccion-vista {
-            display: none;
-            height: 100%;
-            flex-direction: column;
-        }
-
+        .area-contenido { width: 100%; height: 100%; position: relative; overflow-y: auto; }
+        .seccion-vista { display: none; height: 100%; flex-direction: column; }
         .seccion-vista.active { display: flex; }
 
-        #vista-inicio {
-            display: none;
-            grid-template-columns: 1.3fr 1.2fr;
-            gap: 15px;
-            width: 100%;
-        }
-
+        #vista-inicio { display: none; grid-template-columns: 1.3fr 1.2fr; gap: 15px; width: 100%; }
         #vista-inicio.active { display: grid; }
 
-        /* 4. Area-de-promociones (Animada) */
         .Area-de-promociones {
-            background-size: cover;
-            background-position: center;
-            border-radius: 14px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border: 1px solid #3a1d75;
-            cursor: pointer;
+            background-size: cover; background-position: center;
+            border-radius: 14px; padding: 16px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            border: 1px solid #3a1d75; cursor: pointer;
             transition: background-image 0.8s ease-in-out, transform 0.2s, border-color 0.2s;
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
             box-shadow: inset 0 -80px 50px rgba(5, 2, 12, 0.9);
         }
-
-        .Area-de-promociones:hover {
-            transform: scale(1.01);
-            border-color: #00d2ff;
-        }
+        .Area-de-promociones:hover { transform: scale(1.01); border-color: #00d2ff; }
 
         .badge-promo {
-            background-color: #8b3dff;
-            color: #fff;
-            font-size: 0.6rem;
-            font-weight: bold;
-            padding: 3px 8px;
-            border-radius: 6px;
-            width: fit-content;
-            box-shadow: 0 0 10px rgba(139, 61, 255, 0.6);
+            background-color: #8b3dff; color: #fff; font-size: 0.6rem;
+            font-weight: bold; padding: 3px 8px; border-radius: 6px;
+            width: fit-content; box-shadow: 0 0 10px rgba(139, 61, 255, 0.6);
         }
 
-        .promo-info h2 {
-            font-size: 1.3rem;
-            margin-top: 6px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
-        }
+        .promo-info h2 { font-size: 1.3rem; margin-top: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
 
-        .promo-info p {
-            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
-        }
+        .barra-progreso-promociones { display: flex; gap: 6px; justify-content: center; z-index: 2; }
+        .dot-progreso { width: 8px; height: 8px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.3); transition: all 0.4s ease; }
+        .dot-progreso.active { width: 22px; border-radius: 10px; background-color: #00d2ff; box-shadow: 0 0 10px #00d2ff; }
 
-        /* 5. barra-progreso-promociones */
-        .barra-progreso-promociones {
-            display: flex;
-            gap: 6px;
-            justify-content: center;
-            z-index: 2;
-        }
+        .Area-de-destacadas { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+        .destacadas-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .destacadas-header h3 { font-size: 0.8rem; letter-spacing: 1.5px; color: #c4b5fd; }
 
-        .dot-progreso {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.3);
-            transition: all 0.4s ease;
+        /* Filtros por género */
+        .filtros-genero { display: flex; gap: 6px; margin-bottom: 8px; }
+        .btn-filtro {
+            background: #150933; border: 1px solid #381e6e; color: #a259ff;
+            font-size: 0.6rem; font-weight: bold; padding: 3px 8px; border-radius: 8px;
+            cursor: pointer; transition: all 0.2s;
         }
+        .btn-filtro.active, .btn-filtro:hover { background: #8b3dff; color: #fff; border-color: #00d2ff; }
 
-        .dot-progreso.active {
-            width: 22px;
-            border-radius: 10px;
-            background-color: #00d2ff;
-            box-shadow: 0 0 10px #00d2ff;
-        }
-
-        /* 6. Area-de-destacadas (Carrusel) */
-        .Area-de-destacadas {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-        }
-
-        .destacadas-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .destacadas-header h3 {
-            font-size: 0.8rem;
-            letter-spacing: 1.5px;
-            color: #c4b5fd;
-        }
-
-        .controles-carrusel {
-            display: flex;
-            gap: 6px;
-        }
-
+        .controles-carrusel { display: flex; gap: 6px; }
         .btn-carrusel {
-            background: #150933;
-            border: 1px solid #381e6e;
-            color: #00d2ff;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            font-size: 0.7rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #150933; border: 1px solid #381e6e; color: #00d2ff;
+            border-radius: 50%; width: 24px; height: 24px; font-size: 0.7rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
             transition: all 0.2s;
         }
+        .btn-carrusel:hover { background: #00d2ff; color: #05020c; }
 
-        .btn-carrusel:hover {
-            background: #00d2ff;
-            color: #05020c;
-        }
-
-        /* Ventana del carrusel */
-        .carrusel-contenedor {
-            overflow: hidden;
-            width: 100%;
-            flex: 1;
-            border-radius: 10px;
-        }
-
-        .cards-grid {
-            display: flex;
-            gap: 10px;
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-            height: 100%;
-        }
+        .carrusel-contenedor { overflow: hidden; width: 100%; flex: 1; border-radius: 10px; }
+        .cards-grid { display: flex; gap: 10px; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); height: 100%; }
 
         .card-item {
-            min-width: calc(33.333% - 7px);
-            height: 100%;
-            border-radius: 10px;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 8px;
-            border: 1px solid #381e6e;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            image-rendering: -webkit-optimize-contrast;
-            box-shadow: inset 0 -40px 20px rgba(0,0,0,0.8);
+            min-width: calc(33.333% - 7px); height: 100%; border-radius: 10px;
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 8px; border: 1px solid #381e6e; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s; image-rendering: -webkit-optimize-contrast;
+            box-shadow: inset 0 -40px 20px rgba(0,0,0,0.8); position: relative;
         }
+        .card-item:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 6px 15px rgba(139, 61, 255, 0.5); border-color: #8b3dff; }
 
-        .card-item:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 6px 15px rgba(139, 61, 255, 0.5);
-            border-color: #8b3dff;
+        .card-header-actions { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .btn-fav {
+            background: rgba(5, 2, 12, 0.7); border: none; color: #fff;
+            border-radius: 50%; width: 22px; height: 22px; font-size: 0.65rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; backdrop-filter: blur(2px);
         }
+        .btn-fav.active { color: #ff2a85; text-shadow: 0 0 6px #ff2a85; }
 
-        .card-title-text {
-            font-size: 0.7rem;
-            font-weight: bold;
-            color: #fff;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
-        }
-
+        .card-title-text { font-size: 0.7rem; font-weight: bold; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
         .card-tag {
-            font-size: 0.55rem;
-            font-weight: bold;
-            background: rgba(0, 0, 0, 0.85);
-            padding: 2px 5px;
-            border-radius: 4px;
-            color: #00d2ff;
-            width: fit-content;
-            backdrop-filter: blur(2px);
-            border: 1px solid rgba(0, 210, 255, 0.3);
+            font-size: 0.55rem; font-weight: bold; background: rgba(0, 0, 0, 0.85);
+            padding: 2px 5px; border-radius: 4px; color: #00d2ff; width: fit-content;
+            backdrop-filter: blur(2px); border: 1px solid rgba(0, 210, 255, 0.3);
         }
 
-        /* 7. barra-progreso-de-las-destacadas */
-        .barra-progreso-de-las-destacadas {
-            width: 100%;
-            height: 4px;
-            background-color: #190a36;
-            border-radius: 2px;
-            margin: 8px 0;
-            overflow: hidden;
-        }
+        .barra-progreso-de-las-destacadas { width: 100%; height: 4px; background-color: #190a36; border-radius: 2px; margin: 8px 0; overflow: hidden; }
+        .fill-destacadas { width: 50%; height: 100%; background: linear-gradient(90deg, #8b3dff, #00d2ff); transition: width 0.3s ease; }
 
-        .fill-destacadas {
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg, #8b3dff, #00d2ff);
-            transition: width 0.3s ease;
-        }
-
-        /* 8. ver-todo */
         .ver-todo-container { display: flex; justify-content: flex-end; }
-
         .btn-ver-todo {
-            background-color: #170a36;
-            border: 1px solid #4c2696;
-            color: #d8b4fe;
-            padding: 6px 14px;
-            font-size: 0.7rem;
-            font-weight: bold;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
+            background-color: #170a36; border: 1px solid #4c2696; color: #d8b4fe;
+            padding: 6px 14px; font-size: 0.7rem; font-weight: bold; border-radius: 12px;
+            cursor: pointer; transition: all 0.2s;
         }
+        .btn-ver-todo:hover { background-color: #4c2696; color: #fff; box-shadow: 0 0 10px rgba(140, 60, 255, 0.4); }
 
-        .btn-ver-todo:hover {
-            background-color: #4c2696;
-            color: #fff;
-            box-shadow: 0 0 10px rgba(140, 60, 255, 0.4);
-        }
-
-        /* VISTA DE PELÍCULA EN DETALLE */
         .movie-detail-card {
-            background-size: cover;
-            background-position: center;
-            border-radius: 14px;
-            padding: 20px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            gap: 10px;
-            border: 1px solid #4a2896;
+            background-size: cover; background-position: center; border-radius: 14px;
+            padding: 20px; height: 100%; display: flex; flex-direction: column;
+            justify-content: flex-end; gap: 10px; border: 1px solid #4a2896;
             box-shadow: inset 0 -120px 60px rgba(5, 2, 12, 0.95);
         }
 
         .btn-play {
-            background: #00d2ff;
-            color: #05020c;
-            border: none;
-            padding: 8px 16px;
-            font-weight: bold;
-            border-radius: 20px;
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
-            width: fit-content;
+            background: #00d2ff; color: #05020c; border: none; padding: 8px 16px;
+            font-weight: bold; border-radius: 20px; cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.6); width: fit-content;
         }
 
-        .card-info {
-            background: #13082e;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid #381e6e;
-            margin-top: 10px;
-        }
-
+        .card-info { background: #13082e; padding: 15px; border-radius: 10px; border: 1px solid #381e6e; margin-top: 10px; }
         .search-box { display: flex; gap: 10px; margin-top: 10px; }
         .search-box input {
-            flex: 1;
-            padding: 8px 12px;
-            border-radius: 8px;
-            border: 1px solid #381e6e;
-            background-color: #0b051f;
-            color: #fff;
+            flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #381e6e;
+            background-color: #0b051f; color: #fff; outline: none;
         }
+
+        /* Modal del Reproductor de Video */
+        .video-modal {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 1, 8, 0.95); border-radius: 20px;
+            display: none; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 200; padding: 20px;
+        }
+        .video-modal.active { display: flex; }
+        .video-wrapper { width: 100%; max-width: 800px; height: 80%; border-radius: 12px; overflow: hidden; border: 2px solid #8b3dff; }
+        .video-wrapper iframe { width: 100%; height: 100%; border: none; }
+        .btn-close-modal { margin-top: 10px; }
     </style>
 </head>
 <body>
 
-    <!-- 1. cuadro-principal -->
     <div class="cuadro-principal">
         
-        <!-- 2. Logo -->
         <div class="logo-container">
             <div class="logo-title">BEST MOVIES</div>
             <div class="logo-subtitle">/APP"</div>
         </div>
 
-        <!-- 3. Menu-de-inicio -->
         <div class="Menu-de-inicio">
             
-            <!-- Barra lateral -->
             <div class="sidebar-iconos">
                 <div class="profile-wrapper">
                     <button class="btn-side" id="boton-de-perfil" title="Perfil" onclick="togglePerfil(event)">
@@ -504,13 +271,11 @@
                 <button class="btn-side" id="boton-opciones" title="Opciones" onclick="mostrarSeccion('vista-opciones', this)">☰</button>
             </div>
 
-            <!-- CONTENEDOR DINÁMICO -->
             <div class="area-contenido">
 
                 <!-- VISTA INICIAL -->
                 <div id="vista-inicio" class="seccion-vista active">
                     
-                    <!-- 4. Area-de-promociones (Cambiante con Javascript) -->
                     <div class="Area-de-promociones" id="box-promociones" onclick="abrirPeliculaActual()">
                         <div class="promo-info">
                             <span class="badge-promo" id="promo-tag">ESTRENO EXCLUSIVO</span>
@@ -518,7 +283,6 @@
                             <p id="promo-sub" style="font-size: 0.75rem; color: #00d2ff; margin-top: 4px;">▶ Clic para ver película</p>
                         </div>
                         
-                        <!-- 5. barra-progreso-promociones -->
                         <div class="barra-progreso-promociones">
                             <div class="dot-progreso active"></div>
                             <div class="dot-progreso"></div>
@@ -527,7 +291,6 @@
                         </div>
                     </div>
 
-                    <!-- 6. Area-de-destacadas (Carrusel con Navegación) -->
                     <div class="Area-de-destacadas">
                         <div class="destacadas-header">
                             <h3>DESTACADAS</h3>
@@ -537,48 +300,29 @@
                             </div>
                         </div>
 
-                        <div class="carrusel-contenedor">
-                            <div class="cards-grid" id="carruselGrid">
-                                <div class="card-item" onclick="cargarDetalle('Neon City', 'Acción futurista en las profundidades de la urbe.', '400/600?random=20')" style="background-image: url('https://picsum.photos/400/600?random=20');">
-                                    <span class="card-tag">ACCION</span>
-                                    <span class="card-title-text">Neon City</span>
-                                </div>
-                                <div class="card-item" onclick="cargarDetalle('Astral Drift', 'Viaje interdimensional más allá de las estrellas.', '400/600?random=21')" style="background-image: url('https://picsum.photos/400/600?random=21');">
-                                    <span class="card-tag">SCI-FI</span>
-                                    <span class="card-title-text">Astral Drift</span>
-                                </div>
-                                <div class="card-item" onclick="cargarDetalle('Shadow Hunter', 'Un cazador nocturno en busca de respuestas.', '400/600?random=22')" style="background-image: url('https://picsum.photos/400/600?random=22');">
-                                    <span class="card-tag">DRAMA</span>
-                                    <span class="card-title-text">Shadow Hunter</span>
-                                </div>
-                                <div class="card-item" onclick="cargarDetalle('Retro Drive', 'Velocidad y neón en las carreteras del futuro.', '400/600?random=23')" style="background-image: url('https://picsum.photos/400/600?random=23');">
-                                    <span class="card-tag">MOTOR</span>
-                                    <span class="card-title-text">Retro Drive</span>
-                                </div>
-                                <div class="card-item" onclick="cargarDetalle('Quantum Code', 'El misterio detrás de la red sintética.', '400/600?random=24')" style="background-image: url('https://picsum.photos/400/600?random=24');">
-                                    <span class="card-tag">THRILLER</span>
-                                    <span class="card-title-text">Quantum Code</span>
-                                </div>
-                                <div class="card-item" onclick="cargarDetalle('Solar Pulse', 'La última misión para salvar el núcleo solar.', '400/600?random=25')" style="background-image: url('https://picsum.photos/400/600?random=25');">
-                                    <span class="card-tag">AVENTURA</span>
-                                    <span class="card-title-text">Solar Pulse</span>
-                                </div>
-                            </div>
+                        <!-- Filtros por género -->
+                        <div class="filtros-genero">
+                            <button class="btn-filtro active" onclick="filtrarGenero('TODOS', this)">Todos</button>
+                            <button class="btn-filtro" onclick="filtrarGenero('ACCION', this)">Acción</button>
+                            <button class="btn-filtro" onclick="filtrarGenero('SCI-FI', this)">Sci-Fi</button>
+                            <button class="btn-filtro" onclick="filtrarGenero('DRAMA', this)">Drama</button>
                         </div>
 
-                        <!-- 7. barra-progreso-de-las-destacadas -->
+                        <div class="carrusel-contenedor">
+                            <div class="cards-grid" id="carruselGrid"></div>
+                        </div>
+
                         <div class="barra-progreso-de-las-destacadas">
                             <div class="fill-destacadas" id="barFill"></div>
                         </div>
 
-                        <!-- 8. ver-todo -->
                         <div class="ver-todo-container">
                             <button class="btn-ver-todo" id="ver-todo" onclick="mostrarSeccion('vista-catalogo')">VER TODO</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- VISTA DE DETALLE DE PELÍCULA DYNÁMICA -->
+                <!-- VISTA DE DETALLE -->
                 <div id="vista-detalle-pelicula" class="seccion-vista">
                     <div class="movie-detail-card" id="detailCard" style="background-image: url('https://picsum.photos/800/500?random=10');">
                         <span class="badge-promo" style="width: fit-content;" id="detailBadge">EN PROMOCIÓN</span>
@@ -588,10 +332,29 @@
                         </p>
                         <p style="font-size: 0.75rem; color: #00d2ff;">⭐ 4.9/5 | 2h 15min | 4K Ultra HD</p>
                         <div style="display: flex; gap: 10px; margin-top: 5px;">
-                            <button class="btn-play" onclick="alert('Iniciando reproducción...')">▶ Reproducir Ahora</button>
+                            <button class="btn-play" onclick="abrirReproductor()">▶ Reproducir Ahora</button>
                             <button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">⬅️ Volver</button>
                         </div>
                     </div>
+                </div>
+
+                <!-- VISTA MARCADORES / FAVORITOS -->
+                <div id="vista-marcadores" class="seccion-vista">
+                    <h2>Tus Marcadores y Favoritos</h2>
+                    <div class="cards-grid" id="gridFavoritos" style="margin-top: 15px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: auto;">
+                        <p style="color: #a259ff; font-size: 0.8rem;" id="favVacioMsg">No has guardado ninguna película aún.</p>
+                    </div>
+                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
+                </div>
+
+                <!-- VISTA BÚSQUEDA INTERACTIVA EN TIEMPO REAL -->
+                <div id="vista-busqueda" class="seccion-vista">
+                    <h2>Búsqueda en Tiempo Real</h2>
+                    <div class="search-box">
+                        <input type="text" placeholder="Escribe el nombre de una película..." id="input-busqueda" oninput="buscarEnTiempoReal()">
+                    </div>
+                    <div id="resultados-busqueda" style="margin-top: 15px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; overflow-y: auto;"></div>
+                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
                 </div>
 
                 <!-- VISTAS ADICIONALES -->
@@ -604,24 +367,6 @@
                     <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
                 </div>
 
-                <div id="vista-busqueda" class="seccion-vista">
-                    <h2>Búsqueda de Contenido</h2>
-                    <div class="search-box">
-                        <input type="text" placeholder="Buscar películas..." id="input-busqueda">
-                        <button class="btn-ver-todo" onclick="realizarBusqueda()">Buscar</button>
-                    </div>
-                    <div id="resultados-busqueda" style="margin-top: 15px; color: #a259ff;"></div>
-                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
-                </div>
-
-                <div id="vista-marcadores" class="seccion-vista">
-                    <h2>Tus Marcadores y Favoritos</h2>
-                    <div class="cards-grid" style="margin-top: 15px;">
-                        <div class="card-item" style="background-image: url('https://picsum.photos/400/600?random=30');"><span class="card-tag">GUARDADO</span></div>
-                    </div>
-                    <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">Volver al Inicio</button>
-                </div>
-
                 <div id="vista-opciones" class="seccion-vista">
                     <h2>Ajustes</h2>
                     <div class="card-info"><label><input type="checkbox" checked> Reproducción Automática</label></div>
@@ -630,80 +375,178 @@
 
                 <div id="vista-catalogo" class="seccion-vista">
                     <h2>Catálogo Completo</h2>
-                    <div class="cards-grid" style="margin-top: 15px; grid-template-columns: repeat(4, 1fr);">
-                        <div class="card-item" style="background-image: url('https://picsum.photos/400/600?random=40');"><span class="card-tag">CINE</span></div>
-                        <div class="card-item" style="background-image: url('https://picsum.photos/400/600?random=41');"><span class="card-tag">SERIES</span></div>
-                        <div class="card-item" style="background-image: url('https://picsum.photos/400/600?random=42');"><span class="card-tag">DOCU</span></div>
-                        <div class="card-item" style="background-image: url('https://picsum.photos/400/600?random=43');"><span class="card-tag">ANIME</span></div>
-                    </div>
+                    <div class="cards-grid" id="gridCatalogoCompleto" style="margin-top: 15px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; height: auto;"></div>
                     <br><button class="btn-ver-todo" onclick="mostrarSeccion('vista-inicio')">⬅️ Volver</button>
                 </div>
 
             </div>
         </div>
+
+        <!-- MODAL REPRODUCTOR DE VIDEO -->
+        <div class="video-modal" id="videoModal">
+            <div class="video-wrapper">
+                <iframe id="videoIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <button class="btn-ver-todo btn-close-modal" onclick="cerrarReproductor()">✖ Cerrar Reproductor</button>
+        </div>
+
     </div>
 
-    <!-- LENGUAJE JAVASCRIPT -->
     <script>
-        // DATOS DE PROMOCIONES ROTATIVAS
+        // BASE DE DATOS DE PELÍCULAS
+        const peliculas = [
+            { id: 1, titulo: 'Neon City', genero: 'ACCION', desc: 'Acción futurista en las profundidades de la urbe.', img: '400/600?random=20', trailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1' },
+            { id: 2, titulo: 'Astral Drift', genero: 'SCI-FI', desc: 'Viaje interdimensional más allá de las estrellas.', img: '400/600?random=21', trailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1' },
+            { id: 3, titulo: 'Shadow Hunter', genero: 'DRAMA', desc: 'Un cazador nocturno en busca de respuestas.', img: '400/600?random=22', trailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1' },
+            { id: 4, titulo: 'Retro Drive', genero: 'ACCION', desc: 'Velocidad y neón en las carreteras del futuro.', img: '400/600?random=23', trailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1' },
+            { id: 5, titulo: 'Quantum Code', genero: 'SCI-FI', desc: 'El misterio detrás de la red sintética.', img: '400/600?random=24', trailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1' },
+            { id: 6, titulo: 'Solar Pulse', genero: 'DRAMA', desc: 'La última misión para salvar el núcleo solar.', img: '400/600?random=25', trailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1' }
+        ];
+
+        let favoritos = [];
+        let peliActualTrailer = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1';
+
+        // RENDERIZAR TARJETAS EN DESTACADAS Y CATÁLOGO
+        function renderizarPeliculas(lista) {
+            const grid = document.getElementById('carruselGrid');
+            grid.innerHTML = '';
+            lista.forEach(peli => {
+                const esFav = favoritos.includes(peli.id);
+                grid.innerHTML += `
+                    <div class="card-item" style="background-image: url('https://picsum.photos/${peli.img}');">
+                        <div class="card-header-actions">
+                            <span class="card-tag">${peli.genero}</span>
+                            <button class="btn-fav ${esFav ? 'active' : ''}" onclick="toggleFavorito(event, ${peli.id})">❤</button>
+                        </div>
+                        <div onclick="cargarDetalle('${peli.titulo}', '${peli.desc}', '${peli.img}', '${peli.trailer}')">
+                            <span class="card-title-text">${peli.titulo}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            carruselPos = 0;
+            document.getElementById('carruselGrid').style.transform = `translateX(0%)`;
+        }
+
+        renderizarPeliculas(peliculas);
+
+        // FILTRADO POR GÉNERO
+        function filtrarGenero(genero, btn) {
+            document.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (genero === 'TODOS') {
+                renderizarPeliculas(peliculas);
+            } else {
+                const filtradas = peliculas.filter(p => p.genero === genero);
+                renderizarPeliculas(filtradas);
+            }
+        }
+
+        // SISTEMA DE FAVORITOS
+        function toggleFavorito(event, id) {
+            event.stopPropagation();
+            if (favoritos.includes(id)) {
+                favoritos = favoritos.filter(fId => fId !== id);
+            } else {
+                favoritos.push(id);
+            }
+            renderizarPeliculas(peliculas);
+            actualizarVistaFavoritos();
+        }
+
+        function actualizarVistaFavoritos() {
+            const gridFav = document.getElementById('gridFavoritos');
+            const msg = document.getElementById('favVacioMsg');
+            
+            if (favoritos.length === 0) {
+                gridFav.innerHTML = '<p style="color: #a259ff; font-size: 0.8rem;">No has guardado ninguna película aún.</p>';
+                return;
+            }
+
+            gridFav.innerHTML = '';
+            peliculas.filter(p => favoritos.includes(p.id)).forEach(peli => {
+                gridFav.innerHTML += `
+                    <div class="card-item" style="background-image: url('https://picsum.photos/${peli.img}'); height: 120px;" onclick="cargarDetalle('${peli.titulo}', '${peli.desc}', '${peli.img}', '${peli.trailer}')">
+                        <span class="card-tag">${peli.genero}</span>
+                        <span class="card-title-text">${peli.titulo}</span>
+                    </div>
+                `;
+            });
+        }
+
+        // BUSCADOR EN TIEMPO REAL
+        function buscarEnTiempoReal() {
+            const texto = document.getElementById('input-busqueda').value.toLowerCase();
+            const contenedor = document.getElementById('resultados-busqueda');
+            contenedor.innerHTML = '';
+
+            if (texto.trim() === '') return;
+
+            const coincidencia = peliculas.filter(p => p.titulo.toLowerCase().includes(texto));
+            coincidencia.forEach(peli => {
+                contenedor.innerHTML += `
+                    <div class="card-item" style="background-image: url('https://picsum.photos/${peli.img}'); height: 120px;" onclick="cargarDetalle('${peli.titulo}', '${peli.desc}', '${peli.img}', '${peli.trailer}')">
+                        <span class="card-tag">${peli.genero}</span>
+                        <span class="card-title-text">${peli.titulo}</span>
+                    </div>
+                `;
+            });
+        }
+
+        // REPRODUCTOR DE VIDEO MODAL
+        function abrirReproductor() {
+            document.getElementById('videoIframe').src = peliActualTrailer;
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function cerrarReproductor() {
+            document.getElementById('videoIframe').src = '';
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        // PROMOCIONES ROTATIVAS
         const promos = [
-            { titulo: "Cyberverse 2099", tag: "ESTRENO EXCLUSIVO", img: "https://picsum.photos/800/500?random=10", desc: "Sumergete en la Metrópolis cibernética del siglo XXII." },
-            { titulo: "Maratón 2x1 Estrenos", tag: "PROMO ESPECIAL", img: "https://picsum.photos/800/500?random=11", desc: "Disfruta el doble de contenido esta semana sin costo adicional." },
-            { titulo: "Symphony of Stars", tag: "CALIDAD 4K HDR", img: "https://picsum.photos/800/500?random=12", desc: "Una experiencia audiovisual deslumbrante por el cosmos." },
-            { titulo: "Overdrive Reloaded", tag: "TENDENCIA #1", img: "https://picsum.photos/800/500?random=13", desc: "Adrenalina pura a 300 km/h en calles nocturnas." }
+            { titulo: "Cyberverse 2099", tag: "ESTRENO EXCLUSIVO", img: "https://picsum.photos/800/500?random=10", desc: "Sumergete en la Metrópolis cibernética del siglo XXII.", trailer: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
+            { titulo: "Maratón 2x1 Estrenos", tag: "PROMO ESPECIAL", img: "https://picsum.photos/800/500?random=11", desc: "Disfruta el doble de contenido esta semana sin costo adicional.", trailer: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
+            { titulo: "Symphony of Stars", tag: "CALIDAD 4K HDR", img: "https://picsum.photos/800/500?random=12", desc: "Una experiencia audiovisual deslumbrante por el cosmos.", trailer: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" }
         ];
 
         let promoIndex = 0;
-
         function rotarPromociones() {
             promoIndex = (promoIndex + 1) % promos.length;
             const current = promos[promoIndex];
             
-            const box = document.getElementById('box-promociones');
-            const title = document.getElementById('promo-titulo');
-            const tag = document.getElementById('promo-tag');
-            const dots = document.querySelectorAll('.dot-progreso');
+            document.getElementById('box-promociones').style.backgroundImage = `url('${current.img}')`;
+            document.getElementById('promo-titulo').textContent = current.titulo;
+            document.getElementById('promo-tag').textContent = current.tag;
 
-            box.style.backgroundImage = `url('${current.img}')`;
-            title.textContent = current.titulo;
-            tag.textContent = current.tag;
-
-            dots.forEach((dot, idx) => {
+            document.querySelectorAll('.dot-progreso').forEach((dot, idx) => {
                 dot.classList.toggle('active', idx === promoIndex);
             });
         }
-
-        // Cambio automático de promociones cada 4 segundos
         setInterval(rotarPromociones, 4000);
-        rotarPromociones();
 
         function abrirPeliculaActual() {
             const current = promos[promoIndex];
-            cargarDetalle(current.titulo, current.desc, '800/500?random=' + (10 + promoIndex));
+            cargarDetalle(current.titulo, current.desc, '800/500?random=' + (10 + promoIndex), current.trailer);
         }
 
-        // MOVIMIENTO DEL CARRUSEL EN DESTACADAS
+        // MOVIMIENTO DEL CARRUSEL
         let carruselPos = 0;
-        const totalCards = 6;
-        const visibleCards = 3;
-
         function moverCarrusel(dir) {
-            const maxPos = totalCards - visibleCards;
+            const maxPos = 3;
             carruselPos += dir;
-
             if (carruselPos < 0) carruselPos = 0;
             if (carruselPos > maxPos) carruselPos = maxPos;
 
-            const shift = carruselPos * (100 / visibleCards);
-            document.getElementById('carruselGrid').style.transform = `translateX(-${shift}%)`;
-
-            // Actualizar la barra de progreso
-            const fillPct = ((carruselPos + visibleCards) / totalCards) * 100;
-            document.getElementById('barFill').style.width = fillPct + '%';
+            document.getElementById('carruselGrid').style.transform = `translateX(-${carruselPos * 33.33}%)`;
+            document.getElementById('barFill').style.width = ((carruselPos + 3) / 6) * 100 + '%';
         }
 
-        // CARGA DINÁMICA DE DETALLE
-        function cargarDetalle(titulo, descripcion, imgSeed) {
+        // DETALLE DE PELÍCULA
+        function cargarDetalle(titulo, descripcion, imgSeed, trailerUrl) {
+            peliActualTrailer = trailerUrl || 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1';
             document.getElementById('detailTitle').textContent = titulo;
             document.getElementById('detailDesc').textContent = descripcion;
             document.getElementById('detailCard').style.backgroundImage = `url('https://picsum.photos/${imgSeed}')`;
@@ -712,41 +555,24 @@
 
         // NAVEGACIÓN Y VISTAS
         function mostrarSeccion(idSeccion, btnActual) {
-            var secciones = document.querySelectorAll('.seccion-vista');
-            secciones.forEach(function(sec) { sec.classList.remove('active'); });
+            document.querySelectorAll('.seccion-vista').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.btn-side').forEach(btn => btn.classList.remove('active'));
 
-            var botones = document.querySelectorAll('.btn-side');
-            botones.forEach(function(btn) { btn.classList.remove('active'); });
+            const secObj = document.getElementById(idSeccion);
+            if (secObj) secObj.classList.add('active');
+            if (btnActual) btnActual.classList.add('active');
 
-            var seccionObjetivo = document.getElementById(idSeccion);
-            if (seccionObjetivo) { seccionObjetivo.classList.add('active'); }
-
-            if (btnActual) { btnActual.classList.add('active'); }
-
-            var dropdown = document.getElementById('profileDropdown');
-            if (dropdown) { dropdown.classList.remove('show'); }
+            document.getElementById('profileDropdown').classList.remove('show');
         }
 
         function togglePerfil(e) {
             e.stopPropagation();
-            var dropdown = document.getElementById('profileDropdown');
-            dropdown.classList.toggle('show');
+            document.getElementById('profileDropdown').classList.toggle('show');
         }
 
-        document.addEventListener('click', function() {
-            var dropdown = document.getElementById('profileDropdown');
-            if (dropdown) { dropdown.classList.remove('show'); }
+        document.addEventListener('click', () => {
+            document.getElementById('profileDropdown').classList.remove('show');
         });
-
-        function realizarBusqueda() {
-            var input = document.getElementById('input-busqueda').value;
-            var contenedorResultados = document.getElementById('resultados-busqueda');
-            if (input.trim() !== '') {
-                contenedorResultados.innerHTML = 'Resultados cargados para: <strong>' + input + '</strong>';
-            } else {
-                contenedorResultados.innerHTML = 'Por favor escribe algo para buscar.';
-            }
-        }
     </script>
 </body>
 </html>
